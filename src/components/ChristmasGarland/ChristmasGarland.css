@@ -1,0 +1,40 @@
+.garland {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 450px;          /* было 200px — теперь крупнее */
+  overflow: visible;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.garland__img {
+  position: absolute;
+  top: 0;
+  width: auto;
+  height: 100%;
+  object-fit: contain;
+  object-position: top left;
+}
+
+.garland__img--left {
+  left: 0;
+}
+
+.garland__img--right {
+  right: 0;
+  transform: scaleX(-1);
+}
+
+@media (max-width: 768px) {
+  .garland {
+    height: 220px;
+  }
+}
+
+@media (max-width: 480px) {
+  .garland {
+    height: 160px;
+  }
+}

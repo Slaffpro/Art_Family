@@ -9,19 +9,20 @@
 .btn:active { transform: translateY(0) scale(0.98); }
 
 .btn--jeweler {
-  background: transparent;
-  border: 1px solid var(--j-gold);
-  color: var(--j-gold);
-  font-family: var(--font-main);
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  margin-top: -8px;
+    background: transparent;
+    background-color: #cd961d;
+    border: 1px solid var(--j-gold);
+    color: #ffffff;
+    font-family: var(--font-main);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-top: -8px;
 }
 .btn--jeweler:hover {
-  background: rgba(211, 169, 78, 0.12);
-  box-shadow: 0 6px 18px rgba(211, 169, 78, 0.25);
+    background: rgb(58 75 93);
+    box-shadow: 0 6px 18px rgba(211, 169, 78, 0.25);
 }
 
 .btn--painter {

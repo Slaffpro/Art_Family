@@ -1,0 +1,125 @@
+/* высота = шапке; подстрой --header-h под свою (на скрине ~56-60px) */
+.promo {
+  --header-h: 90px;
+  position: relative;
+  width: 100%;
+  min-height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(90deg, #7a0d16, #b3121f, #7a0d16);
+  border-bottom: 2px solid #d4af37;
+}
+
+/* лёгкое «дыхание» фона */
+.promo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 120%, rgba(255, 215, 0, .25), transparent 60%);
+  animation: promoGlow 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* гирлянда */
+.promo__garland {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  pointer-events: none;
+}
+.promo__bulb {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffd54a;
+  box-shadow: 0 0 6px 1px #ffd54a;
+  animation: bulbBlink 1.2s steps(2, jump-none) infinite;
+}
+.promo__bulb:nth-child(3n)   { background: #4ade80; box-shadow: 0 0 6px 1px #4ade80; }
+.promo__bulb:nth-child(3n+1) { background: #60a5fa; box-shadow: 0 0 6px 1px #60a5fa; }
+
+/* мигающая кнопка с пульсацией раз в 5 секунд */
+.promo__btn {
+  position: relative;
+  z-index: 2;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  padding: 10px 28px;
+  font: 700 1.05rem/1 'Segoe UI', system-ui, sans-serif;
+  letter-spacing: .5px;
+  color: #7a0d16;
+  background: #ffd54a;
+  cursor: pointer;
+  text-transform: uppercase;
+  /* две анимации одновременно: быстрое мигание свечения + медленная пульсация */
+  animation:
+    btnBlink 1.1s ease-in-out infinite,
+    btnPulse 5s ease-in-out infinite;
+  transform-origin: center;
+}
+.promo__btn:hover {
+  /* на hover отключаем пульс, оставляем только лёгкое увеличение */
+  animation: btnBlink 1.1s ease-in-out infinite;
+  transform: scale(1.06);
+}
+.promo__btn:active {
+  animation: none;
+  transform: scale(.97);
+}
+
+/* снег */
+.promo__snow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;   /* снег не мешает кликам по кнопке */
+  z-index: 1;             /* под кнопкой (z-index:2), над фоном */
+}
+
+.promo__flake {
+  position: absolute;
+  top: -8px;
+  border-radius: 50%;
+  /* мягкий край вместо жёсткой точки */
+  background: radial-gradient(circle, #fff 55%, rgba(255, 255, 255, 0) 75%);
+  opacity: var(--op, 0.8);
+  will-change: transform, opacity;
+  animation: snowFall linear infinite;
+}
+
+@keyframes snowFall {
+  0%   { transform: translate3d(0, -8px, 0) rotate(0deg);   opacity: 0; }
+  8%   { opacity: var(--op, 0.8); }
+  92%  { opacity: var(--op, 0.8); }
+  100% { transform: translate3d(var(--drift, 0px), calc(var(--header-h) + 16px), 0) rotate(360deg); opacity: 0; }
+}
+
+@keyframes promoGlow { 0%,100% { opacity: .4; } 50% { opacity: 1; } }
+@keyframes bulbBlink { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+
+/* быстрое мигание золотого свечения вокруг кнопки */
+@keyframes btnBlink {
+  0%,100% { box-shadow: 0 0 0 0 rgba(255, 213, 74, .9); }
+  50%     { box-shadow: 0 0 22px 8px rgba(255, 213, 74, .9); }
+}
+
+/* медленная пульсация масштаба — раз в 5 секунд */
+@keyframes btnPulse {
+  0%, 75%, 100% { transform: scale(1);    }   /* большую часть времени обычный размер */
+  85%           { transform: scale(1.08); }   /* короткий «вдох» — намекает на себя */
+}
+
+@keyframes snowFall {
+  0%   { transform: translateY(0) translateX(0); }
+  100% { transform: translateY(var(--header-h)) translateX(8px); opacity: 0; }
+}
+
+/* уважение к «без анимаций» */
+@media (prefers-reduced-motion: reduce) {
+  .promo__btn, .promo__bulb, .promo::before, .promo__flake { animation: none; }
+}

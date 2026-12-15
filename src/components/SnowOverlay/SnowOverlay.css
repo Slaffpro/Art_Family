@@ -1,0 +1,40 @@
+.snow-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.snow-overlay__flake {
+  position: absolute;
+  top: -10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 55%, rgba(255, 255, 255, 0) 75%);
+  opacity: var(--op, 0.8);
+  will-change: transform, opacity;
+  animation: snowFallFull linear infinite;
+}
+
+@keyframes snowFallFull {
+  0% {
+    transform: translate3d(0, -10px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--op, 0.8);
+  }
+  92% {
+    opacity: var(--op, 0.8);
+  }
+  100% {
+    transform: translate3d(var(--drift, 0px), 100vh, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow-overlay__flake {
+    animation: none;
+  }
+}
