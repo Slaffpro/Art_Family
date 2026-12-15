@@ -1,29 +1,28 @@
+import { useNavigate } from 'react-router-dom';
 import type { CSSProperties } from 'react';
 import './PromoBanner.css';
 
-interface PromoBannerProps {
-  onClick: () => void;
-}
-
 // точки гирлянды
-const lights = Array.from({ length: 20 });
+const lights = Array.from({ length: 14 });
 
 // ❄️ снег генерируется ОДИН РАЗ на уровне модуля — позиции стабильны между ре-рендерами
-const SNOW_COUNT = 55; // ← хочешь ещё больше снега — подними число
+const SNOW_COUNT = 55;
 const snowflakes = Array.from({ length: SNOW_COUNT }, (_, i) => {
-  const size = 2 + Math.random() * 4;       // 2..6px — разные снежинки
+  const size = 2 + Math.random() * 4;       // 2..6px
   return {
     id: i,
-    left: Math.random() * 100,              // % по горизонтали
+    left: Math.random() * 100,
     size,
-    duration: 2.5 + Math.random() * 3,      // 2.5..5.5s — разные скорости
+    duration: 2.5 + Math.random() * 3,      // 2.5..5.5s
     delay: -Math.random() * 6,              // отрицательная → поток уже «в разгаре»
-    drift: (Math.random() - 0.5) * 60,      // -30..30px — снос ветром вбок
-    opacity: 0.5 + Math.random() * 0.5,     // 0.5..1 — глубина
+    drift: (Math.random() - 0.5) * 60,      // -30..30px снос
+    opacity: 0.5 + Math.random() * 0.5,
   };
 });
 
-export default function PromoBanner({ onClick }: PromoBannerProps) {
+export default function PromoBanner() {
+  const navigate = useNavigate();
+
   return (
     <div className="promo" role="region" aria-label="Новогоднее предложение">
       {/* гирлянда сверху */}
@@ -33,11 +32,11 @@ export default function PromoBanner({ onClick }: PromoBannerProps) {
         ))}
       </div>
 
-      <button className="promo__btn" onClick={onClick}>
+      <button className="promo__btn" onClick={() => navigate('/happy-christmas')}>
         🎁 Новогоднее предложение
       </button>
 
-      {/* ❄️ плотный снег */}
+      {/* ❄️ снег в баннере */}
       <div className="promo__snow" aria-hidden="true">
         {snowflakes.map((s) => (
           <span

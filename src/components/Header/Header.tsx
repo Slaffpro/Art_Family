@@ -1,21 +1,15 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import logoImg from '../../assets/Logo_White.png';
 import './Header.css';
 
-interface HeaderProps {
-  onLogoClick?: () => void;
-}
-
-export default function Header({ onLogoClick }: HeaderProps) {
+export default function Header() {
   const [logoFailed, setLogoFailed] = useState(false);
+  const navigate = useNavigate();
 
   const handleClick = () => {
-    if (onLogoClick) {
-      onLogoClick();
-    } else {
-      // на главной — просто скролл наверх
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    navigate('/');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (

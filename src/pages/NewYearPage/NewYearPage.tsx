@@ -1,31 +1,33 @@
+import { useNavigate } from 'react-router-dom';
 import Header from '../../components/Header/Header';
 import ChristmasGarland from '../../components/ChristmasGarland/ChristmasGarland';
+import SnowOverlay from '../../components/SnowOverlay/SnowOverlay';
 import { artists } from '../../data/artists';
 import { gifts } from '../../data/newyear';
 import './NewYearPage.css';
-
-interface NewYearPageProps {
-  onBack: () => void;
-}
 
 const showcase = [
   ...artists.jeweler.works.slice(0, 6).map((w) => ({ ...w, who: 'Вячеслав' })),
   ...artists.painter.works.slice(0, 6).map((w) => ({ ...w, who: 'Татьяна' })),
 ];
 
-export default function NewYearPage({ onBack }: NewYearPageProps) {
+export default function NewYearPage() {
+  const navigate = useNavigate();
+  const goHome = () => navigate('/');
+
   return (
     <>
-      {/* ← передаём onBack, чтобы клик по логотипу возвращал на главную */}
-      <Header onLogoClick={onBack} />
+      <Header />
 
       <main className="ny">
         <ChristmasGarland />
-
         <header className="ny__top">
-          <h1 className="ny__title"> Новогоднее предложение</h1>
+          <h1 className="ny__title">Новогоднее предложение</h1>
           <p className="ny__lead">
-            Подарки, сделанные руками. Готовые наборы и работы на заказ.
+            Подарки, сделанные руками. 
+          </p>
+          <p className="ny__lead">
+            Готовые наборы и работы на заказ.
           </p>
         </header>
 
@@ -58,11 +60,14 @@ export default function NewYearPage({ onBack }: NewYearPageProps) {
         </section>
 
         <footer className="ny__foot">
-          <button className="ny__back ny__back--big" onClick={onBack}>
+          <button className="ny__back ny__back--big" onClick={goHome}>
             Вернуться к мастерам
           </button>
         </footer>
       </main>
+
+      {/* ❄️ снег теперь ТОЛЬКО на новогодней */}
+      <SnowOverlay />
     </>
   );
 }
