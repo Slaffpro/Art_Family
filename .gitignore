@@ -1,0 +1,121 @@
+# ====================
+# Dependencies
+# ====================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ====================
+# Vite (Игнорируем полностью)
+# ====================
+.vite/
+**/.vite/
+vite.config.ts.timestamp-*
+
+# ====================
+# Build outputs
+# ====================
+build/
+dist/
+out/
+.next/
+.nuxt/
+.svelte-kit/
+
+# ====================
+# Environment variables
+# ====================
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env*.local
+
+# ====================
+# Testing
+# ====================
+coverage/
+.nyc_output/
+*.lcov
+jest-results.json
+
+# ====================
+# TypeScript
+# ====================
+*.tsbuildinfo
+tsconfig.tsbuildinfo
+
+# ====================
+# IDE & Editors
+# ====================
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# ====================
+# OS files
+# ====================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# ====================
+# Logs
+# ====================
+logs/
+*.log
+lerna-debug.log*
+
+# ====================
+# Misc
+# ====================
+.cache/
+.parcel-cache/
+.eslintcache
+.stylelintcache
+.prettiercache
+*.tgz
+*.tar.gz
+*.zip
+*.map
+
+# ====================
+# Firebase
+# ====================
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# ====================
+# Storybook
+# ====================
+storybook-static/
+
+# ====================
+# ESLint / Prettier
+# ====================
+.eslintcache
+.prettiercache
+
+# ====================
+# Misc tooling
+# ====================
+.npm
+.esy
+.yarn/
+.pnp.*
