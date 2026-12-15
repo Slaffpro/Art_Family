@@ -1,0 +1,150 @@
+/* размытый фон-оверлей */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  padding: 20px;
+}
+
+/* сама модалка */
+.modal {
+  position: relative;
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  max-width: 825px;
+  width: 100%;
+  max-height: 90vh;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+
+/* левая часть — фото */
+.modal__image {
+  flex: 0 0 45%;
+  min-height: 100%;
+  background: #f5f5f5; /* нейтральный фон для фото */
+}
+.modal__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* было cover → contain (фото не обрезается) */
+  display: block;
+}
+
+/* правая часть — контент */
+.modal__content {
+  flex: 1;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+}
+
+/* красная плашка с названием */
+.modal__title {
+  background: #b3121f;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 1.2rem;
+  margin: 0;
+  font-weight: 600;
+}
+
+.modal__desc {
+  color: #1a1a1a;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* блок «Способы заказа» */
+.modal__order {
+  border: 2px solid #b3121f;
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: auto;
+}
+
+.modal__order-title {
+  text-align: center;
+  color: #b3121f;
+  font-size: 1.05rem;
+  margin: 0 0 12px;
+  font-weight: 600;
+}
+
+/* сетка кнопок 2×2 */
+.modal__buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.modal__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #b3121f;
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background 0.2s, transform 0.15s;
+}
+.modal__btn:hover {
+  background: #8a0d17;
+  transform: translateY(-1px);
+}
+.modal__btn svg {
+  flex-shrink: 0;
+}
+
+/* крестик закрытия */
+.modal__close {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 26px;
+    height: 26px;
+    border: none;
+    background: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    z-index: 2;}
+.modal__close:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+/* адаптив */
+@media (max-width: 600px) {
+  .modal {
+    flex-direction: column;
+    max-height: 95vh;
+  }
+  .modal__image {
+    flex: 0 0 180px; /* было 220px → 180px (меньше высота) */
+    background: #f5f5f5;
+  }
+  .modal__buttons {
+    grid-template-columns: 1fr;
+  }
+}

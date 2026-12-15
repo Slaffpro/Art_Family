@@ -29,7 +29,7 @@
 .ny__back:hover { background: #ffd54a; color: #7a0d16; }
 .ny__back--big { font-size: 1.05rem; padding: 12px 32px; }
 
-.ny__title { font-size: clamp(1.8rem, 4vw, 2.8rem); margin: -13px 0 8px; color: #ffffff;; }
+.ny__title { font-size: clamp(1.8rem, 4vw, 2.8rem); margin: -13px 0 8px; color: #ffffff; line-height: 1.2;; }
 .ny__lead { max-width: 640px; margin: 0 auto; opacity: .85; }
 
 .ny__section { margin-top: 40px; }
@@ -40,7 +40,18 @@
   margin-bottom: 20px;
   letter-spacing: 1px;
 }
-
+/* курсор и hover для кликабельных карточек */
+.ny__card--clickable {
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.ny__card--clickable:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+.ny__card--clickable:active {
+  transform: translateY(-1px);
+}
 .ny__grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
