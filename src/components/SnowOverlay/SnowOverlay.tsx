@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import './SnowOverlay.css';
 
-const flakes = Array.from({ length: 90 }, (_, i) => ({
+const flakes = Array.from({ length: 300 }, (_, i) => ({
   id: i,
   left: Math.random() * 100,
   size: 2 + Math.random() * 5,
