@@ -4,6 +4,8 @@ import Header from '../../components/Header/Header';
 import ChristmasGarland from '../../components/ChristmasGarland/ChristmasGarland';
 import SnowOverlay from '../../components/SnowOverlay/SnowOverlay';
 import GiftModal from '../../components/GiftModal/GiftModal';
+import CountdownTimer from '../../components/СountdownTimer/СountdownTimer';
+import HeroBanner from '../../components/HeroBanner';
 import { artists } from '../../data/artists';
 import { gifts, type Gift } from '../../data/newyear';
 import './NewYearPage.css';
@@ -17,10 +19,8 @@ export default function NewYearPage() {
   const navigate = useNavigate();
   const goHome = () => navigate('/');
 
-  // состояние модалки
   const [selectedGift, setSelectedGift] = useState<Gift | null>(null);
 
-  // универсальный обработчик клика по карточке
   const openGift = (gift: Gift) => setSelectedGift(gift);
 
   return (
@@ -30,13 +30,13 @@ export default function NewYearPage() {
       <main className="ny">
         <ChristmasGarland />
 
-        <header className="ny__top">
-          <h1 className="ny__title">Новогоднее предложение</h1>
-          <p className="ny__lead">Подарки, сделанные руками.</p>
-          <p className="ny__lead">Готовые наборы и работы на заказ.</p>
-        </header>
+        {/* ТАЙМЕР */}
+        <CountdownTimer />
 
-        {/* ПОДАРОЧНЫЕ НАБОРЫ — кликабельные */}
+        {/* ГЛАВНЫЙ БАННЕР вместо старого заголовка */}
+        <HeroBanner />
+
+        {/* ПОДАРОЧНЫЕ НАБОРЫ */}
         <section className="ny__section">
           <h2 className="ny__h2">Подарочные наборы</h2>
           <div className="ny__grid ny__grid--gifts">
@@ -62,7 +62,7 @@ export default function NewYearPage() {
           </div>
         </section>
 
-        {/* РАБОТЫ К ПРАЗДНИКУ — кликабельные */}
+        {/* РАБОТЫ К ПРАЗДНИКУ */}
         <section className="ny__section">
           <h2 className="ny__h2">Работы к празднику</h2>
           <div className="ny__grid">
@@ -109,10 +109,8 @@ export default function NewYearPage() {
         </footer>
       </main>
 
-      {/* ❄️ снег только на новогодней */}
       <SnowOverlay />
 
-      {/* модалка поверх всего */}
       {selectedGift && (
         <GiftModal gift={selectedGift} onClose={() => setSelectedGift(null)} />
       )}

@@ -1,7 +1,7 @@
 .ny {
     min-height: 100vh;
     padding: 24px clamp(25px, 9vw, 105px) 117px;
-    background: radial-gradient(circle at 20% 0%, #c51919, transparent 54%), radial-gradient(circle at 80% 0%, #ede72c, transparent 94%), #081637;
+    background: radial-gradient(circle at 20% 0%, #c51919, transparent 54%), radial-gradient(circle at 80% 0%, #ede72c, transparent 94%), #932525;
     color: #f5f1e8;
     position: relative;
 }
@@ -65,7 +65,7 @@
   border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
-  border: 2px solid #b3121f;
+  border: 2px solid #ffffff;
   display: flex;
   flex-direction: column;
   margin: 0;
