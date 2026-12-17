@@ -1,6 +1,7 @@
 .timer {
   text-align: center;
-  padding: 18px 24px;
+  padding-bottom: 28px;
+  margin-top: -7px;
   font-size: clamp(18px, 2.2vw, 26px);
   font-weight: 700;
   color: #fff;
