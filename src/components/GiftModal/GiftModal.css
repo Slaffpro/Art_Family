@@ -19,24 +19,85 @@
   border-radius: 16px;
   overflow: hidden;
   display: flex;
-  max-width: 950px;
+  max-width: 1410px;
   width: 100%;
   max-height: 90vh;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
 }
 
-
 /* левая часть — фото */
 .modal__image {
-  flex: 0 0 45%;
+  position: relative; /* для позиционирования стрелок */
+  flex: 0 0 72%;
   min-height: 100%;
-  background: #f5f5f5; /* нейтральный фон для фото */
+  background: #f5f5f5;
 }
-.modal__image img {
+
+.modal__img {
   width: 100%;
   height: 100%;
-  object-fit: contain; /* было cover → contain (фото не обрезается) */
+  object-fit: contain;
   display: block;
+  transition: opacity 0.25s ease;
+}
+
+/* стрелки */
+.modal__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.15s;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.modal__arrow:hover {
+  background: rgba(0, 0, 0, 0.8);
+  transform: translateY(-50%) scale(1.1);
+}
+.modal__arrow--left {
+  left: 12px;
+}
+.modal__arrow--right {
+  right: 12px;
+}
+
+/* точки-индикаторы */
+.modal__dots {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  padding: 6px 10px;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 999px;
+}
+.modal__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+.modal__dot--active {
+  background: #fff;
+  transform: scale(1.25);
 }
 
 /* правая часть — контент */
@@ -114,22 +175,23 @@
 
 /* крестик закрытия */
 .modal__close {
-    position: absolute;
-    top: 3px;
-    right: 3px;
-    width: 26px;
-    height: 26px;
-    border: none;
-    background: rgba(0, 0, 0, 0.5);
-    color: #fff;
-    border-radius: 50%;
-    font-size: 1.2rem;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background 0.2s;
-    z-index: 2;}
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 26px;
+  height: 26px;
+  border: none;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+  z-index: 2;
+}
 .modal__close:hover {
   background: rgba(0, 0, 0, 0.8);
 }
@@ -141,10 +203,21 @@
     max-height: 95vh;
   }
   .modal__image {
-    flex: 0 0 180px; /* было 220px → 180px (меньше высота) */
+    flex: 0 0 180px;
     background: #f5f5f5;
   }
   .modal__buttons {
     grid-template-columns: 1fr;
+  }
+  .modal__arrow {
+    width: 34px;
+    height: 34px;
+    font-size: 1.3rem;
+  }
+  .modal__arrow--left {
+    left: 8px;
+  }
+  .modal__arrow--right {
+    right: 8px;
   }
 }

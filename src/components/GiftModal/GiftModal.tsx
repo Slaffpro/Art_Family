@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import type { Gift } from '../../data/newyear';
 import './GiftModal.css';
 
@@ -7,18 +7,27 @@ interface GiftModalProps {
   onClose: () => void;
 }
 
-// ⚠️ ЗАМЕНИ НА СВОИ РЕАЛЬНЫЕ ССЫЛКИ
 const CONTACTS = {
   telegram: 'tg://resolve?domain=Slaffpro',
   Max: 'https://max.ru/u/f9LHodD0cOJMzG4lZTGulL01QJDhkqmUoRjx8t0sS_uYdAxrPmkmReIWJrI',
-  email: 'w-graf@mail.ru',
+  email: 'mailto:w-graf@mail.ru',
   vk: 'https://vk.ru/slavagraf',
 };
 
 export default function GiftModal({ gift, onClose }: GiftModalProps) {
+  // список фото: если есть gallery — используем её, иначе одно фото src
+  const images =
+    gift.gallery && gift.gallery.length > 0 ? gift.gallery : [gift.src];
+
+  const [idx, setIdx] = useState(0);
+  const touchStartX = useRef<number | null>(null);
+
+  // закрытие по Escape, листание стрелками
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
+      if (e.key === 'ArrowLeft') prev();
+      if (e.key === 'ArrowRight') next();
     };
     window.addEventListener('keydown', onKey);
     document.body.style.overflow = 'hidden';
@@ -26,7 +35,30 @@ export default function GiftModal({ gift, onClose }: GiftModalProps) {
       window.removeEventListener('keydown', onKey);
       document.body.style.overflow = '';
     };
-  }, [onClose]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [onClose, idx]);
+
+  // при смене подарка — сбрасываем индекс на 0
+  useEffect(() => {
+    setIdx(0);
+  }, [gift.id]);
+
+  const prev = () => setIdx((i) => (i - 1 + images.length) % images.length);
+  const next = () => setIdx((i) => (i + 1) % images.length);
+
+  // свайп на мобильных
+  const onTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+  const onTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const dx = e.changedTouches[0].clientX - touchStartX.current;
+    if (dx > 40) prev();
+    else if (dx < -40) next();
+    touchStartX.current = null;
+  };
+
+  const showArrows = images.length > 1;
 
   return (
     <div className="modal-overlay" onClick={onClose} role="dialog" aria-modal="true">
@@ -35,8 +67,48 @@ export default function GiftModal({ gift, onClose }: GiftModalProps) {
           ×
         </button>
 
-        <div className="modal__image">
-          <img src={gift.src} alt={gift.title} />
+        {/* фото + навигация */}
+        <div
+          className="modal__image"
+          onTouchStart={onTouchStart}
+          onTouchEnd={onTouchEnd}
+        >
+          <img
+            src={images[idx]}
+            alt={`${gift.title} — фото ${idx + 1}`}
+            className="modal__img"
+          />
+
+          {showArrows && (
+            <>
+              <button
+                className="modal__arrow modal__arrow--left"
+                onClick={prev}
+                aria-label="Предыдущее фото"
+              >
+                ‹
+              </button>
+              <button
+                className="modal__arrow modal__arrow--right"
+                onClick={next}
+                aria-label="Следующее фото"
+              >
+                ›
+              </button>
+
+              {/* точки-индикаторы */}
+              <div className="modal__dots" role="tablist">
+                {images.map((_, i) => (
+                  <button
+                    key={i}
+                    className={`modal__dot ${i === idx ? 'modal__dot--active' : ''}`}
+                    onClick={() => setIdx(i)}
+                    aria-label={`Фото ${i + 1} из ${images.length}`}
+                  />
+                ))}
+              </div>
+            </>
+          )}
         </div>
 
         <div className="modal__content">
@@ -76,7 +148,6 @@ function TelegramIcon() {
   );
 }
 
-/* 🆕 Иконка MAX: squircle с градиентом + белая капля/пузырь внутри */
 function MaxIcon() {
   return (
     <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
@@ -87,9 +158,7 @@ function MaxIcon() {
           <stop offset="100%" stopColor="#9b3bff" />
         </linearGradient>
       </defs>
-      {/* фон-скруглённый квадрат */}
       <rect x="1.5" y="1.5" width="21" height="21" rx="6.5" fill="url(#maxGrad)" />
-      {/* белая капля/пузырь с хвостиком */}
       <path
         fill="#fff"
         d="M12 6.2c-3.2 0-5.9 2.6-5.9 5.9 0 1.8.8 3.4 2.1 4.5l-1 2.4c-.2.5.3 1 .8.7l2.3-1.4c.5.1 1.1.2 1.7.2 3.2 0 5.9-2.6 5.9-5.9 0-3.4-2.7-6.4-5.9-6.4z"

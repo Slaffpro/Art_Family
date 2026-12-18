@@ -60,10 +60,9 @@
 }
 
 .text {
- font-size: clamp(15px, 1.6vw, 18px);
+ font-size: clamp(15px, 1.6vw, 20px);
     line-height: 1.55;
     margin: 0;
-    opacity: 0.96;
     margin-bottom: 3px;
 }
 
