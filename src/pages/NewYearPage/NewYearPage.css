@@ -1,7 +1,7 @@
 .ny {
     min-height: 100vh;
     padding: 24px clamp(25px, 9vw, 105px) 117px;
-    background: radial-gradient(circle at 20% 0%, #c51919, transparent 54%), radial-gradient(circle at 80% 0%, #ede72c, transparent 94%), #932525;
+    background: radial-gradient(circle at 20% 0%, #bce6ff, transparent 54%), radial-gradient(circle at 80% 0%, #0f3da1, transparent 94%), #542593;
     color: #f5f1e8;
     position: relative;
 }
