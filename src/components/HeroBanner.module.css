@@ -12,21 +12,24 @@
 
 .inner {
   display: flex;
-  gap: 20px;
   align-items: center;
-  width: 100%; /* ← заполняет весь .hero */
+  gap: 28px;
+  flex-wrap: wrap;
 }
 
 /* --- Картинка в рамке --- */
 .imageWrap {
-  position: relative;
+  flex: 1.4 1 320px;   /* было меньше → теперь забирает ~58% ширины */
+  min-width: 0;        /* важно для flex, чтобы картинка могла сжиматься/расти */
 }
 
 .image {
   display: block;
-  max-width: 620px;
+  width: 100%;
+  max-width: none;     /* ← было 620px, вот что резало размер */
+  height: auto;
   object-fit: cover;
-  border-radius: 3px;
+  border-radius: 10px;
   box-shadow: 0 18px 40px rgba(60, 0, 0, 0.5);
 }
 
@@ -49,7 +52,8 @@
 
 /* --- Текст справа --- */
 .content {
-  color: #fff;
+  flex: 1 1 280px;
+  min-width: 0;
 }
 
 .title {
