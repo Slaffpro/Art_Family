@@ -1,4 +1,4 @@
-import { HashRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from 'react-router-dom'; // ← было HashRouter
 import { useState } from 'react';
 import Header from './components/Header/Header';
 import Hero from './components/Hero/Hero';
@@ -13,12 +13,12 @@ import './App.css';
 
 export default function App() {
   return (
-    <HashRouter>
+    <BrowserRouter> {/* ← было HashRouter */}
       <Routes>
         <Route path="/" element={<MainPage />} />
         <Route path="/happy-christmas" element={<NewYearPage />} />
       </Routes>
-    </HashRouter>
+    </BrowserRouter>
   );
 }
 
@@ -44,7 +44,6 @@ function MainPage() {
       <Exhibitions />
       <Contacts />
       <Footer />
-      {/* ❄️ SnowOverlay УБРАН со главной */}
     </div>
   );
 }
