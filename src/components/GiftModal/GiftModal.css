@@ -28,7 +28,7 @@
 /* левая часть — фото */
 .modal__image {
   position: relative; /* для позиционирования стрелок */
-  flex: 0 0 72%;
+  flex: 0 0 69%;
   min-height: 100%;
   background: #f5f5f5;
 }
