@@ -1,13 +1,16 @@
 import type { CSSProperties } from 'react';
 import './SnowOverlay.css';
 
-const flakes = Array.from({ length: 120 }, (_, i) => ({
+// Адаптивное количество: меньше на мобильных
+const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+const SNOW_COUNT = isMobile ? 40 : 90;
+
+const flakes = Array.from({ length: SNOW_COUNT }, (_, i) => ({
   id: i,
   left: Math.random() * 100,
   size: 2 + Math.random() * 5,
   duration: 6 + Math.random() * 8,
   delay: -Math.random() * 14,
-  drift: (Math.random() - 0.5) * 120,
   opacity: 0.4 + Math.random() * 0.6,
 }));
 
@@ -23,10 +26,9 @@ export default function SnowOverlay() {
               left: `${s.left}%`,
               width: `${s.size}px`,
               height: `${s.size}px`,
+              opacity: s.opacity,
               animationDuration: `${s.duration}s`,
               animationDelay: `${s.delay}s`,
-              '--drift': `${s.drift}px`,
-              '--op': s.opacity,
             } as CSSProperties
           }
         />
