@@ -18,3 +18,32 @@
 .value {
   font-variant-numeric: tabular-nums;
 }
+
+/* Адаптив для мобильных */
+@media (max-width: 768px) {
+  .timer {
+    padding: 12px 16px; /* уменьшаем отступы */
+    margin-bottom: 16px;
+  }
+
+  .timer__title {
+    font-size: 1rem; /* было больше → уменьшаем */
+    margin-bottom: 8px;
+  }
+
+  .timer__countdown {
+    font-size: 1.1rem; /* было больше → уменьшаем */
+    line-height: 1.4;
+  }
+}
+
+/* Для совсем маленьких экранов (iPhone SE) */
+@media (max-width: 400px) {
+  .timer__title {
+    font-size: 0.9rem;
+  }
+
+  .timer__countdown {
+    font-size: 0.95rem;
+  }
+}
